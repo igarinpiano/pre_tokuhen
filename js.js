@@ -127,20 +127,11 @@ function cal(){
     let koza_a = dat[d][koza_i];
     let kumi_a = dat[d][kumi_i];
 
-    // types (dat.js): per type, the blocks as [first period, length, 0 = 講座 / 1 = 組]
+    // types (dat.js): per type, the blocks as [first period, length, 0 = 講座 / 1 = 組].
+    // SHR is a block of its own, [0, 0, 1], placed where it falls (none on Thursdays).
     types[dat[d][0][1]].forEach(([p,len,by],j)=>{
         let class_i = by == 1 ? kumi_a[j] : koza_a[j];
         add(p,class_i,len == 2,isprev)
-        if(p+len-1 == 3){
-            if(d==0 || d == dat.length - 1){
-                add(0,classes.indexOf("SHR"),false,isprev);
-            }else{
-                if(dat[d-1][0][1]==1){
-                }else{
-                    add(0,classes.indexOf("SHR"),false,isprev);
-                }
-            }
-        }
     })
     if(dat[d][0][2]){
         add(0,dat[d][0][2],false,isprev)  // all-day event
